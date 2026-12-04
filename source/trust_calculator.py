@@ -3,31 +3,49 @@ def evaluate_device(device):
 	reasons = []
 	observations = []
 	
-	hostname = device.get("hostname", "Unknown").lower()
-	os_name = device.get("os", "Unknown").lower()
-	os_family = device.get("os_family", "Unknown").lower()
+	hostname = str(device.get("hostname") or "Unknown").lower()
+	os_name = str(device.get("os") or "Unknown").lower()
+	os_family = str(device.get("os_family") or "Unknown").lower()
 	
-	vendor = device.get("vendor", "Unknown")
-	os_vendor = device.get("os_vendor", "Unknown")
+	vendor = str(device.get("vendor") or "Unknown")
+	os_vendor = str(device.get("os_vendor") or "Unknown")
 	
-	os_accuracy = device.get("os_accuracy", 0)
+	try:
+		os_accuracy = int(device.get("os_accuracy") or 0)
+	except (ValueError, TypeError):
+		os_accuracy = 0
 	
-	mac = device.get("mac", "Unknown")
+	mac = device.get("mac") or "Unknown"
 	mac_randomized = device.get("mac_randomized")
 	
-	open_ports = device.get("open_ports", [])
-	services = device.get("services", [])
+	open_ports = device.get("open_ports") or []
+	services = device.get("services") or []
 	
 	# Check 1 - Device consistancy check
 	# For Example an apple style hostname with linux os
 	
-	if("iphone" in hostname and os_family == "linux" and os_accuracy >= 90):
-		score -= 25
-		reasons.append("Apple style hostname but has linux fingerprint.")
+	expected_os = None
+	
+	if any(k in hostname for k in ("iphone", "ipad")):
+		expected_os = ("ios", "apple")
+	elif any(k in hostname for k in ("macbook", "imac")):
+		expected_os = ("mac", "apple")
+	elif "windows" in hostname:
+		expected_os = ("windows",)
+	elif "linux" in hostname or "ubuntu" in hostname:
+		expected_os = ("linux",)
+	
+	if expected_os and os_family != "unknown":
+		if not any(os_type in os_family for os_type in expected_os):
+			score -= 25
+			reasons.append(
+				f"Hostname suggests {expected_os} device, "
+				f"but OS fingerprint identifies {os_family}."
+			)
 	
 	# Check 2 - OS Fingerprint Confidence
 	if os_name == "unknown":
-		observations.append("Unbale to identify operating system.")
+		observations.append("Unable to identify operating system.")
 		
 	elif os_accuracy < 70:
 		observations.append(f"OS fingerprint has relatively low accuracy ({os_accuracy}%).")
@@ -46,10 +64,11 @@ def evaluate_device(device):
 		observations.append("MAC address is locally administered; could be randomized.")
 		
 	# Check 4 - Vendor info
-	virtual_vendor = ("virtualbox" in vendor.lower() or "pcs systemtechnik" in vendor.lower())
+	virtual_vendor = "virtualbox" in vendor.lower() or "pcs systemtechnik" in vendor.lower()
 	
-	if (vendor != "Unknown" and os_vendor != "Unknown" and not virtual_vendor):
-		if vendor.lower() != os_vendor.lower():
+	if vendor != "Unknown" and os_vendor != "Unknown" and not virtual_vendor:
+		v_low, osv_low = vendor.lower(), os_vendor.lower()
+		if v_low not in osv_low and osv_low not in v_low:
 			observations.append(f"MAC vendor ({vendor}) differs from OS fingerprint vendor ({os_vendor}).")
 	
 	# Check 5 - Network info
@@ -57,11 +76,7 @@ def evaluate_device(device):
 		observations.append(f"Discovered {len(open_ports)} open TCP port(s).")
 	
 	if services:
-		service_names = [
-			service["name"]
-			for service in services
-			if service.get("name")
-		]
+		service_names = [s["name"] for s in services if isinstance(s, dict) and s.get("name")]
 		
 		if service_names:
 			observations.append("Identified services: " + ", ".join(service_names))
@@ -70,7 +85,7 @@ def evaluate_device(device):
 	confidence = 0
 	
 	# Basic device info
-	if device.get("ip") != "Unknown":
+	if device.get("ip") and device["ip"] != "Unknown":
 		confidence += 10
 	
 	if hostname != "unknown":
@@ -86,7 +101,7 @@ def evaluate_device(device):
 	if os_name != "unknown":
 		confidence += 10
 	
-	if os_accuracy >= 70:
+	if os_name != "unknown" and os_accuracy >= 70:
 		confidence += 15
 	
 	if os_family != "unknown":
@@ -103,8 +118,11 @@ def evaluate_device(device):
 	
 	# Check 7 - Final status
 	score = max(0, min(score, 100))
-	
-	if score >= 80:
+	if confidence < 40:
+		status = "INSUFFICIENT DATA"
+		observations.append("Not enough collected information to make a reliable trust assessment.")
+		
+	elif score >= 80:
 		status = "TRUSTWORTHY"
 	elif score >= 60:
 		status = "UNCERTAIN"

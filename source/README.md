@@ -28,7 +28,14 @@ Running the Prototype:
 	192.168.56.0/24
 	
 5. The prototype will:
-	Discover devices
+	Discover devices on the network
 	Collect available device information
-	Calculate trust scores
+	Perform OS fingerprinting
+	Identify open TCP ports and available services
+	Calculate trust and confidence scores
 	Generate a network summary
+	
+Testing for the Prototype:
+From the root firectory of the project run:
+	python -m unittest discover -s tests -v
+This runs a test suite to test the simulated devices, scorind and confidence.

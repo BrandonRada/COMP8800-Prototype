@@ -1,0 +1,141 @@
+
+[
+    {
+        "id": 1,
+        "hostname": "iPhone15",
+        "mac": "AA:BB:CC:DD:EE:01",
+        "mac_randomized": true,
+        "vendor": "Apple",
+        "os": "iOS",
+        "os_accuracy": 96,
+        "os_family": "Apple",
+        "os_vendor": "Apple",
+        "device_type": "mobile phone",
+        "open_ports": [62078],
+        "services": [
+            {
+                "port": 62078,
+                "name": "unknown",
+                "product": "",
+                "version": "",
+                "extra_info": ""
+            }
+        ]
+    },
+    {
+        "id": 2,
+        "hostname": "DESKTOP-WINDOWS",
+        "mac": "AA:BB:CC:DD:EE:02",
+        "mac_randomized": false,
+        "vendor": "Microsoft",
+        "os": "Windows 11",
+        "os_accuracy": 98,
+        "os_family": "Windows",
+        "os_vendor": "Microsoft",
+        "device_type": "general purpose",
+        "open_ports": [135, 445],
+        "services": [
+            {
+                "port": 135,
+                "name": "msrpc",
+                "product": "",
+                "version": "",
+                "extra_info": ""
+            },
+            {
+                "port": 445,
+                "name": "microsoft-ds",
+                "product": "",
+                "version": "",
+                "extra_info": ""
+            }
+        ]
+    },
+    {
+        "id": 3,
+        "hostname": "LINUX-WORKSTATION",
+        "mac": "AA:BB:CC:DD:EE:03",
+        "mac_randomized": false,
+        "vendor": "Unknown",
+        "os": "Linux",
+        "os_accuracy": 95,
+        "os_family": "Linux",
+        "os_vendor": "Linux",
+        "device_type": "general purpose",
+        "open_ports": [22],
+        "services": [
+            {
+                "port": 22,
+                "name": "ssh",
+                "product": "OpenSSH",
+                "version": "9.0",
+                "extra_info": ""
+            }
+        ]
+    },
+    {
+        "id": 4,
+        "hostname": "iPhone15",
+        "mac": "AA:BB:CC:DD:EE:04",
+        "mac_randomized": true,
+        "vendor": "Apple",
+        "os": "Linux",
+        "os_accuracy": 96,
+        "os_family": "Linux",
+        "os_vendor": "Linux",
+        "device_type": "general purpose",
+        "open_ports": [22, 80],
+        "services": [
+            {
+                "port": 22,
+                "name": "ssh",
+                "product": "OpenSSH",
+                "version": "9.0",
+                "extra_info": ""
+            },
+            {
+                "port": 80,
+                "name": "http",
+                "product": "",
+                "version": "",
+                "extra_info": ""
+            }
+        ]
+    },
+    {
+        "id": 5,
+        "hostname": "Unknown",
+        "mac": "Unknown",
+        "mac_randomized": null,
+        "vendor": "Unknown",
+        "os": "Unknown",
+        "os_accuracy": 0,
+        "os_family": "Unknown",
+        "os_vendor": "Unknown",
+        "device_type": "Unknown",
+        "open_ports": [],
+        "services": []
+    },
+    {
+        "id": 6,
+        "hostname": "DESKTOP-UNKNOWN",
+        "mac": "AA:BB:CC:DD:EE:06",
+        "mac_randomized": false,
+        "vendor": "Unknown",
+        "os": "Linux",
+        "os_accuracy": 55,
+        "os_family": "Linux",
+        "os_vendor": "Linux",
+        "device_type": "general purpose",
+        "open_ports": [22],
+        "services": [
+            {
+                "port": 22,
+                "name": "ssh",
+                "product": "",
+                "version": "",
+                "extra_info": ""
+            }
+        ]
+    }
+]
